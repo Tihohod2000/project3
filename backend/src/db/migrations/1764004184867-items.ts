@@ -13,6 +13,8 @@ export class items1764004184867 implements MigrationInterface {
                 CONSTRAINT "PK_item_id" PRIMARY KEY ("id")
             )
         `);
+        await  queryRunner.query(`CREATE INDEX idx_items_name ON "items" ("name");
+`)
     }
 
     public async down(queryRunner: QueryRunner): Promise<void> {

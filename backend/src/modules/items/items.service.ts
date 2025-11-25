@@ -15,8 +15,8 @@ export class ItemsService {
 
         return this.itemsRepository.find({
             take: limit || 100,
-            skip: offset || 0,
-            order: {id: "ASC"}
+            skip: offset * limit || 0,
+            order: {name: "ASC"}
         });
     }
 }

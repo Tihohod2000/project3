@@ -1,4 +1,4 @@
-FROM node:18.20 AS development
+FROM node:22 AS development
 
 WORKDIR /app/
 
@@ -9,7 +9,7 @@ RUN npm i && npm run build
 
 CMD ["npm", "run", "start:dev"]
 
-FROM node:18.20 AS production
+FROM node:22 AS production
 
 WORKDIR /production/
 

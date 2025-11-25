@@ -12,6 +12,8 @@ export class ItemContoller {
 
     @Get()
     async get(@Query() query: ItemsQueryParams): Promise<ItemDto[]>{
+        console.log("dkfjhgkjsdf")
+
         const  result = await this.itemService.getAll(query);
 
 

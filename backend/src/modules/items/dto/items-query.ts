@@ -6,11 +6,11 @@ export class ItemsQueryParams {
     @Transform(({ value }) => parseInt(value, 10))
     @IsInt()
     @Min(0)
-    limit?: number;
+    limit = 1000;
 
     @IsOptional()
     @Transform(({ value }) => parseInt(value, 10))
     @IsInt()
     @Min(0)
-    offset?: number;
+    offset = 0;
 }
