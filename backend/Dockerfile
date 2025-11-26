@@ -2,8 +2,9 @@ FROM node:22 AS development
 
 WORKDIR /app/
 
-COPY package*.json tsconfig.build.json tsconfig.json nest-cli.json ./
-COPY src ./src
+RUN cd ./backend
+COPY ./backend/package*.json ./backend/tsconfig.build.json ./backend/tsconfig.json ./backend/nest-cli.json ./
+COPY ./backend/src ./src
 
 RUN npm i && npm run build
 
@@ -13,7 +14,7 @@ FROM node:22 AS production
 
 WORKDIR /production/
 
-COPY package*.json tsconfig.build.json tsconfig.json nest-cli.json ./
+COPY ./backend/package*.json ./backend/tsconfig.build.json ./backend/tsconfig.json ./backend/nest-cli.json ./
 
 RUN npm install --only=production
 
