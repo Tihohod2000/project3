@@ -29,8 +29,8 @@ export default class TypeOrmConfigService implements TypeOrmOptionsFactory {
             synchronize: false,
             logging: false,
             migrations: ['dist/src/db/migrations/**/*{.ts,.js}'],
-            seeds: ['dist/src/db/seeds/**/*{.ts,.js}'],
-            factories: ['src/database/factories/**/*{.ts,.js}'],
+            seeds: [],
+            factories: [],
         };
         return { ...commonOpts, ...masterDb };
     }
