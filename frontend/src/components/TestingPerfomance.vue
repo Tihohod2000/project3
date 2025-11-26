@@ -11,7 +11,8 @@ const statistic = {
   currCount: ref(0),
   limit: ref(""),
   offset: ref(""),
-  isLoading: ref(false)
+  isLoading: ref(false),
+  time: ref(0)
 }
 
 
@@ -28,6 +29,9 @@ async function onSubmit() {
   statistic.errors.value = 0;
   statistic.successfully.value = 0;
   statistic.currCount.value = 0;
+  statistic.time.value = 0;
+
+  const startTime = new Date();
 
   const total = Number(statistic.count.value) || 1;
   const pause = Number(statistic.delay.value) || 0;
@@ -38,7 +42,8 @@ async function onSubmit() {
       statistic.info.value.push(`Запрос ${i} отправлен...`);
 
       try {
-        const response = await fetch(`http://backend:8000/items?limit=${statistic.limit.value}&offset=${statistic.offset.value}`);
+        // const response = await fetch(`http://backend:8000/items?limit=${statistic.limit.value}&offset=${statistic.offset.value}`);
+        const response = await fetch(`http://localhost:8000/items?limit=${statistic.limit.value}&offset=${statistic.offset.value}`);
         const data = await response.json();
 
         statistic.info.value.push(`Ответ ${i}: ${JSON.stringify(data)}`);
@@ -54,7 +59,8 @@ async function onSubmit() {
         await sleep(pause);
       }
 
-
+      const endTime = new Date();
+      statistic.time.value = endTime - startTime
     }
   } else {
     const limit = pLimit(1300);
@@ -71,7 +77,8 @@ async function onSubmit() {
           statistic.info.value.push(`Запрос ${i} отправлен...`);
 
           try {
-            const response = await fetch(`http://backend:8000/items?limit=${statistic.limit.value}&offset=${statistic.offset.value}`);
+            // const response = await fetch(`http://backend:8000/items?limit=${statistic.limit.value}&offset=${statistic.offset.value}`);
+            const response = await fetch(`http://localhost:8000/items?limit=${statistic.limit.value}&offset=${statistic.offset.value}`);
             const data = await response.json();
 
             statistic.info.value.push(`Ответ ${i}: ${JSON.stringify(data)}`);
@@ -82,6 +89,9 @@ async function onSubmit() {
           }
 
           statistic.currCount.value++;
+          const endTime = new Date();
+
+          statistic.time.value = endTime - startTime
         })
     );
 
@@ -105,21 +115,21 @@ async function onSubmit() {
       <input v-model="statistic.delay.value" type="number" placeholder="Задержка (мс)"/>
       <input v-model="statistic.limit.value" type="text" placeholder="limit"/>
       <input v-model="statistic.offset.value" type="text" placeholder="offset"/>
-      <button id="fun" type="submit">Отправить</button>
+      <button id="fun" type="submit">Старт нагрузочного теста</button>
     </form>
 
     <div class="info">
-      <!--      <div v-for="(item, index) in statistic.info" :key="index">-->
-      <!--        {{ item }}-->
-      <!--      </div>-->
       <div>
         Запросов было отправлено: {{ statistic.currCount.value }}
+      </div>
+      <div>
+        Запросов выполнено успешно: {{ statistic.successfully.value }}
       </div>
       <div>
         Запросов завершилось ошибкой: {{ statistic.errors.value }}
       </div>
       <div>
-        Запросов выполнено успешно: {{ statistic.successfully.value }}
+        Время выполнения: {{ statistic.time.value / 1000 }} с.
       </div>
     </div>
   </main>
