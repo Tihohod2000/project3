@@ -24,9 +24,15 @@ npm run migration:run
 ```
 В миграцию встроено сидирование.
 
-frontend URL ```http://localhost:3000/```
+frontend URL 
+```
+http://localhost:3000/
+```
 
-backend URL ```http://localhost:8000/```
+backend URL 
+```
+http://localhost:8000/
+```
 
 # Часть 1. Backend (NestJS)
 В докере "DB" поднимается БД. БД имеет таблицу ```item```. Формат таблицы:
