@@ -5,7 +5,9 @@ WORKDIR /app/
 COPY package*.json tsconfig.build.json tsconfig.json nest-cli.json ./
 COPY src ./src
 
-RUN npm i && npm run build
+RUN npm install -g @nestjs/cli \
+    && npm i \
+    && npm run build
 
 CMD ["npm", "run", "start:dev"]
 
